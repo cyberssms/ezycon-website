@@ -23,4 +23,4 @@
 b.addEventListener('click',function(){var lines=[];document.querySelectorAll('.qty').forEach(function(q){var v=parseInt(q.value,10);if(v>0)lines.push(q.dataset.code+'  '+q.dataset.name+'  x '+v)});
 var m=document.getElementById('qq-msg');if(!lines.length){m.textContent='Enter a quantity against at least one code.';return}
 var body='Quote request\n\nName: '+document.getElementById('qq-name').value+'\nCompany: '+document.getElementById('qq-co').value+'\nPhone: '+document.getElementById('qq-ph').value+'\n\n'+lines.join('\n');
-window.location.href='mailto:sales@ezycon.co.au?subject='+encodeURIComponent('EZYCON quote request')+'&body='+encodeURIComponent(body);m.textContent='Opening your email app with the quote request…'})})();
+window.location.href='mailto:sales@ezycon.com.au?subject='+encodeURIComponent('EZYCON quote request')+'&body='+encodeURIComponent(body);m.textContent='Opening your email app with the quote request…'})})();
