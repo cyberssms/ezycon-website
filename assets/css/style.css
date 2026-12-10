@@ -155,3 +155,9 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
 .qq p{margin:0 0 14px}.qqf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .qqf input{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:6px;flex:1 1 180px}
 .qqf .cta{margin:0}.qqm{margin:12px 0 0!important;font-weight:600;color:var(--orange)}
+
+/* hide system photos */
+.sector img{display:none}
+.sector{background:var(--navy);min-height:170px}
+.step:first-child img{content:url(../img/installs/door-detail.jpg)}
+.page-hero{background:linear-gradient(90deg,rgba(8,26,48,.95),rgba(8,26,48,.7)),url(../img/installs/double-door.jpg) center/cover!important}
