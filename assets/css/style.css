@@ -34,7 +34,7 @@ nav a.btn{background:var(--orange);color:#fff;padding:11px 20px;border-radius:6p
 .link{color:var(--orange);font-weight:700;text-decoration:none}.link:hover{text-decoration:underline}
 
 /* hero */
-.hero{position:relative;min-height:680px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,26,48,.94) 0%,rgba(8,26,48,.82) 38%,rgba(8,26,48,.25) 72%,rgba(8,26,48,.05) 100%),url(../img/installs/hero-install.jpg) center/cover}
+.hero{position:relative;min-height:680px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,26,48,.94) 0%,rgba(8,26,48,.82) 38%,rgba(8,26,48,.25) 72%,rgba(8,26,48,.05) 100%),url(../img/installs/hero.jpg) center/cover}
 .hero h1{font-size:clamp(46px,7vw,88px);margin:0 0 20px;max-width:700px;text-transform:uppercase}
 .hero h1 span{color:var(--orange)}.hero p{font-size:20px;max-width:560px;color:#dbe4ee;margin:0 0 34px}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px}
@@ -118,7 +118,7 @@ td.grp{font-weight:700}code{font-family:Consolas,monospace;font-weight:600;color
 .faq details p{margin:0 0 18px;color:var(--muted)}
 
 /* contact / cta band */
-.contact{background:linear-gradient(90deg,rgba(8,26,48,.96),rgba(18,52,89,.88)),url(../img/installs/plant-room.jpg) center/cover;color:#fff}
+.contact{background:linear-gradient(90deg,rgba(8,26,48,.96),rgba(18,52,89,.88)),url(../img/installs/security-room.jpg) center/cover;color:#fff}
 .contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
 .contact p{color:#d2dce7;font-size:18px}
 .cbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:28px}
@@ -149,3 +149,9 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
  .topbar .hide-sm{display:none}.hero{min-height:560px;background-position:65% center}section{padding-block:70px}}
 @media (max-width:600px){.sectors,.feat,.gallery,footer .cols{grid-template-columns:1fr}.sector.wide{grid-column:auto}.media .badge{left:12px;bottom:12px}}
 @media print{.topbar,header,.lightbox{display:none}.hero{min-height:auto}.reveal{opacity:1;transform:none}}
+/* quick quote */
+.qty{width:80px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-align:end}
+.qq{margin-top:28px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.qq p{margin:0 0 14px}.qqf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qqf input{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:6px;flex:1 1 180px}
+.qqf .cta{margin:0}.qqm{margin:12px 0 0!important;font-weight:600;color:var(--orange)}
