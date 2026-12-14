@@ -29,7 +29,7 @@ var sum=document.getElementById('qq-sum');function upd(){if(!sum)return;var t=[]
 document.querySelectorAll('.qty').forEach(function(q){q.addEventListener('input',upd)});
 function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
 b.addEventListener('click',function(){var m=document.getElementById('qq-msg'),items=[];
-document.querySelectorAll('.qty').forEach(function(q){var n=parseInt(q.value,10);if(n>0)items.push({ItemCode:q.dataset.code,Description:'EZYCON Pushfit '+(q.dataset.name||q.dataset.code),Quantity:n})});
+document.querySelectorAll('.qty').forEach(function(q){var n=parseInt(q.value,10);if(n>0)items.push({ItemCode:q.dataset.code,Description:(q.dataset.title||'EZYCON Pushfit ')+(q.dataset.name||q.dataset.code),Quantity:n})});
 if(!items.length){m.textContent='Enter a quantity against at least one code.';return}
 if(!v('qq-name')||!v('qq-co')||!v('qq-ph')||!v('qq-em')){m.textContent='Please fill in name, company, phone and email.';return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('qq-em'))){m.textContent='Please check your email address.';return}
