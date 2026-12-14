@@ -22,9 +22,11 @@
 // Quick quote -> Make -> Xero draft quote
 (function(){var b=document.getElementById('qq-send');if(!b)return;
 var HOOK='https://hook.eu1.make.com/6n8gnu1gd04o5rt6hd1obgouy0bwukmy';
-var f=b.parentNode;function add(id,ph,type){var i=document.createElement('input');i.id=id;i.placeholder=ph;if(type)i.type=type;f.insertBefore(i,b);return i}
+var f=b.parentNode;function add(id,ph,type){if(document.getElementById(id))return;var i=document.createElement('input');i.id=id;i.placeholder=ph;if(type)i.type=type;f.insertBefore(i,b)}
 add('qq-em','Email','email');add('qq-abn','ABN (optional)');add('qq-del','Delivery suburb / postcode');
-var nt=document.createElement('textarea');nt.id='qq-notes';nt.placeholder='Notes (optional)';nt.rows=2;f.insertBefore(nt,b);
+if(!document.getElementById('qq-notes')){var nt=document.createElement('textarea');nt.id='qq-notes';nt.placeholder='Notes (optional)';nt.rows=2;f.insertBefore(nt,b)}
+var sum=document.getElementById('qq-sum');function upd(){if(!sum)return;var t=[];document.querySelectorAll('.qty').forEach(function(q){var n=parseInt(q.value,10);if(n>0)t.push(q.dataset.code+' x '+n)});sum.textContent=t.length?t.length+' line(s): '+t.join(', '):'No quantities entered yet.'}
+document.querySelectorAll('.qty').forEach(function(q){q.addEventListener('input',upd)});
 function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
 b.addEventListener('click',function(){var m=document.getElementById('qq-msg'),items=[];
 document.querySelectorAll('.qty').forEach(function(q){var n=parseInt(q.value,10);if(n>0)items.push({ItemCode:q.dataset.code,Description:'EZYCON Pushfit '+(q.dataset.name||q.dataset.code),Quantity:n})});
@@ -34,7 +36,7 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('qq-em'))){m.textContent='Please check y
 var p=new URLSearchParams();p.append('customer[name]',v('qq-name'));p.append('customer[company]',v('qq-co'));p.append('customer[email]',v('qq-em'));p.append('customer[phone]',v('qq-ph'));p.append('customer[abn]',v('qq-abn'));
 p.append('delivery',v('qq-del'));p.append('notes',v('qq-notes'));p.append('lineItemsJson',JSON.stringify(items));p.append('source','ezycon.com.au');p.append('submitted',new Date().toISOString());
 b.disabled=true;m.textContent='Sending…';
-fetch(HOOK,{method:'POST',mode:'no-cors',body:p}).then(function(){m.textContent='Thanks – your quote request has been received. We will email your quote shortly.';document.querySelectorAll('.qty').forEach(function(q){q.value=''});b.disabled=false})
+fetch(HOOK,{method:'POST',mode:'no-cors',body:p}).then(function(){m.textContent='Thanks – your quote request has been received. We will email your quote shortly.';document.querySelectorAll('.qty').forEach(function(q){q.value=''});upd();b.disabled=false})
 .catch(function(){b.disabled=false;var lines=items.map(function(x){return x.ItemCode+'  '+x.Description+'  x '+x.Quantity});
 m.textContent='Could not send online – opening your email app instead…';
 window.location.href='mailto:sales@ezycon.com.au?subject='+encodeURIComponent('EZYCON quote request')+'&body='+encodeURIComponent('Name: '+v('qq-name')+'\nCompany: '+v('qq-co')+'\nPhone: '+v('qq-ph')+'\nEmail: '+v('qq-em')+'\n\n'+lines.join('\n'))})})})();
