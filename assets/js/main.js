@@ -36,7 +36,12 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('qq-em'))){m.textContent='Please check y
 var p=new URLSearchParams();p.append('customer[name]',v('qq-name'));p.append('customer[company]',v('qq-co'));p.append('customer[email]',v('qq-em'));p.append('customer[phone]',v('qq-ph'));p.append('customer[abn]',v('qq-abn'));
 p.append('delivery',v('qq-del'));p.append('notes',v('qq-notes'));p.append('lineItemsJson',JSON.stringify(items));p.append('source','ezycon.com.au');p.append('submitted',new Date().toISOString());
 b.disabled=true;m.textContent='Sending…';
-fetch(HOOK,{method:'POST',mode:'no-cors',body:p}).then(function(){m.textContent='Thanks – your quote request has been received. We will email your quote shortly.';document.querySelectorAll('.qty').forEach(function(q){q.value=''});upd();b.disabled=false})
+fetch(HOOK,{method:'POST',mode:'no-cors',body:p}).then(function(){var who=v('qq-name'),n=items.length;
+document.querySelectorAll('.qty').forEach(function(q){q.value=''});['qq-name','qq-co','qq-ph','qq-em','qq-abn','qq-del','qq-notes'].forEach(function(id){var e=document.getElementById(id);if(e)e.value=''});upd();b.disabled=false;
+f.style.display='none';if(sum)sum.style.display='none';m.innerHTML='';var ok=document.createElement('div');ok.className='qq-ok';ok.setAttribute('role','status');ok.style.cssText='background:#e8f6ee;border:1px solid #9fd5b5;border-radius:8px;padding:18px;margin-top:12px';
+ok.innerHTML='<h3 style="margin:0 0 6px">Thanks'+(who?', '+who.replace(/[<>&"]/g,''):'')+' – quote request sent</h3><p style="margin:0 0 12px">We received '+n+' line'+(n>1?'s':'')+'. Our team will check pricing and availability and email your quote shortly.</p><button type="button" class="cta">Start a new quote</button>';
+m.appendChild(ok);ok.scrollIntoView({behavior:'smooth',block:'center'});
+ok.querySelector('button').addEventListener('click',function(){m.innerHTML='';f.style.display='';if(sum)sum.style.display='';window.scrollTo({top:0,behavior:'smooth'})})})
 .catch(function(){b.disabled=false;var lines=items.map(function(x){return x.ItemCode+'  '+x.Description+'  x '+x.Quantity});
 m.textContent='Could not send online – opening your email app instead…';
 window.location.href='mailto:sales@ezycon.com.au?subject='+encodeURIComponent('EZYCON quote request')+'&body='+encodeURIComponent('Name: '+v('qq-name')+'\nCompany: '+v('qq-co')+'\nPhone: '+v('qq-ph')+'\nEmail: '+v('qq-em')+'\n\n'+lines.join('\n'))})})})();
